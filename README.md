@@ -10,7 +10,7 @@ El diseño activo contiene **98 commits vacíos**, uno por píxel, desde el **do
 
 - `dates.json`, `hello-world.svg` y `generate.py` describen la versión activa `hello-world-2021-02-07-v1`.
 - Ocho pruebas validan las 98 fechas, la geometría, las fechas y la identidad de autor y committer, la copia exacta del archivo de 2015, la prevención de duplicados y los bloqueos de seguridad (árbol sucio, rama equivocada, rama atrasada, sin remoto, identidad ausente).
-- Antes de publicar, una consulta GraphQL del 2 de diciembre de 2026 devolvió **0 contribuciones en 2021**. Los 98 commits de 2021 se generan después de confirmar estos archivos y se publican sin `--force`; el resultado verificado se registra en la sección «Verificación en GitHub».
+- Antes de publicar, una consulta GraphQL devolvió **0 contribuciones en 2021**. Los 98 commits de 2021 se generaron sobre el commit de migración y se publicaron con un push fast-forward sin `--force`; el calendario de 2021 ya devuelve **98 contribuciones en 98 días** (detalle en «Verificación en GitHub»).
 - La versión fallida de 2015 se conserva en el historial y su SVG queda archivado byte a byte en `archive/hello-world-2015.svg` (blob `4230e87`).
 
 ## Por qué se sustituyó 2015
@@ -61,7 +61,14 @@ Si Git falla a mitad de la generación, el script imprime el HEAD original y el 
 
 ## Verificación en GitHub
 
-_Pendiente: se completa con los datos observados después del push._
+Comprobado el 2 de diciembre de 2026, inmediatamente después del push fast-forward `39d3de6..08a2ff5` (sin esperar las 24 horas):
+
+- La punta de `master` en GitHub es el último píxel, [`08a2ff5`](https://github.com/CripterHack/hello_world/commit/08a2ff5463858c1a070eef6dd09a34a5cb57d854); el primero es [`ae5b151`](https://github.com/CripterHack/hello_world/commit/ae5b1515623200178d0b833247ac469b203d3ff4).
+- La API REST devuelve **98 commits** en `master` con fecha de commit en 2021; los 98 tienen a `CripterHack` como autor y como committer, con fecha de autor igual a la del manifiesto (`2021-02-07T12:00:00Z` … `2021-12-01T12:00:00Z`).
+- El calendario de contribuciones GraphQL de 2021 devolvió **98 contribuciones en 98 días distintos**, con el mismo conjunto de fechas que `dates.json` y un commit por día.
+- Control: el calendario de 2015 sigue devolviendo **1 contribución** (`2015-02-07`) con los 98 commits de 2015 publicados y atribuidos a la cuenta; no cambió con el tiempo.
+
+La vista del perfil combina cualquier otra actividad de la cuenta en 2021; si aparece, puede alterar los colores o añadir puntos ajenos al SVG. La interfaz puede tardar hasta 24 horas en refrescar el grafo aunque la API ya lo refleje.[2]
 
 ## Sources
 
